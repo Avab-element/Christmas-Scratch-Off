@@ -243,7 +243,8 @@ cards.forEach(card=>{
     drawing=false;
     if(checkPending&&gameStarted&&!modalOpen&&winnerRound<3&&card.dataset.completed!=='true'){
       checkPending=false;
-      if(clearedRatio()>=0.45)showWinner(card);
+      ctx.clearRect(0,0,c.width,c.height);
+      showWinner(card);
     }
   }
   c.addEventListener('pointerdown',e=>{
