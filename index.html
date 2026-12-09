@@ -43,7 +43,7 @@
 .winner-prize{width:100%;min-height:105px;padding:22px 18px;margin:0 0 30px;border:2px solid rgba(255,255,255,.72);border-radius:18px;background:rgba(255,255,255,.12);font-size:31px;display:flex;align-items:center;justify-content:center}
 #keep-going{border:0;border-radius:999px;padding:20px 54px;background:#D1F34A;color:#24102f;font:700 25px Avenir,"Avenir Next",Arial,sans-serif;letter-spacing:2px;cursor:pointer}
 #keep-going:focus-visible{outline:4px solid #fff;outline-offset:5px}
-.reveal-name{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding:12%;text-align:center;color:#fff;font-size:clamp(13px,2.2vw,25px);line-height:1.1;overflow-wrap:anywhere;text-shadow:0 2px 5px rgba(35,10,55,.55)}
+.reveal-name{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding:8%;text-align:center;color:#fff;font-size:clamp(12px,1.85vw,20px);line-height:1.12;overflow-wrap:normal;word-break:normal;hyphens:none;text-shadow:0 2px 5px rgba(35,10,55,.55)}
 .card:nth-child(13){grid-column:2 / span 2;}
 .card:nth-child(13) .artwork{width:44%;max-height:88%;}\n.card.is-complete .scratch{cursor:default}
 
@@ -88,7 +88,6 @@
     <h2 id="winner-title">CONGRATULATIONS!</h2>
     <p class="winner-name" id="winner-name">Winner Name</p>
     <p class="winner-copy">You've won!</p>
-    <div class="winner-prize" id="winner-prize">Your prize goes here</div>
     <button id="keep-going" type="button">KEEP GOING</button>
   </div>
 </div>
@@ -109,11 +108,7 @@ function fit(){
 }
 window.addEventListener('resize',fit);fit();
 
-const winners=[
-  {prize:'Your prize goes here'},
-  {prize:'Your prize goes here'},
-  {prize:'Your prize goes here'}
-];
+const winners=[{}, {}, {}];
 let winnerRound=0;
 let modalOpen=true;
 let gameStarted=false;
@@ -122,7 +117,6 @@ const beginModal=document.getElementById('begin-modal');
 const beginButton=document.getElementById('begin-game');
 const winnerModal=document.getElementById('winner-modal');
 const nameEl=document.getElementById('winner-name');
-const prizeEl=document.getElementById('winner-prize');
 const keepGoing=document.getElementById('keep-going');
 const cards=[...document.querySelectorAll('.card')];
 
@@ -178,9 +172,7 @@ function showWinner(card){
   card.dataset.completed='true';
   card.classList.add('is-complete');
   const assignedName=card.dataset.assignedName;
-  const winner=winners[winnerRound];
   nameEl.textContent=assignedName;
-  prizeEl.textContent=winner.prize;
   modalOpen=true;
   winnerModal.classList.add('is-open');
   keepGoing.textContent=winnerRound===2?'FINISH':'KEEP GOING';
